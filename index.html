@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Demo: AJAX, WebSocket, SSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Демо современных API</h1>
+        
+        <div class="controls">
+            <button onclick="loadUsers()">Загрузить пользователей</button>
+            <button onclick="loadPosts()">Загрузить посты</button>
+            <button onclick="connectWebSocket()">WebSocket Чат</button>
+            <button onclick="connectSSE()">SSE Обновления</button>
+        </div>
+
+        <div class="ajax-section">
+            <h2>Данные с Fake API</h2>
+            <select id="resource-type">
+                <option value="users">Пользователи</option>
+                <option value="posts">Посты</option>
+            </select>
+            <button onclick="loadSelectedResource()">Загрузить</button>
+            <div id="ajax-results"></div>
+        </div>
+
+        <div class="ws-section">
+            <h2>WebSocket Чат</h2>
+            <div id="ws-status" class="status">Отключен</div>
+            <div id="chat-messages"></div>
+            <input type="text" id="ws-message" placeholder="Введите сообщение...">
+            <button onclick="sendWSMessage()">Отправить</button>
+        </div>
+
+        <div class="sse-section">
+            <h2>Server-Sent Events</h2>
+            <div id="sse-status" class="status">Отключен</div>
+            <div id="sse-updates"></div>
+        </div>
+
+        <div id="error-log" class="error-log"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
